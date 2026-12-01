@@ -12,7 +12,7 @@ const credentials = [
   { provider: "Microsoft", code: "DP-900", title: "Azure Data Fundamentals", earned: "2025-11-29", image: null, verify: "https://learn.microsoft.com/api/credentials/share/en-us/AroraAkshit-5841/7499CBE3F57A8744?sharingId=12CCFC729F83D8D8" },
   { provider: "Microsoft", code: "AZ-900", title: "Azure Fundamentals", earned: "2025-11-29", image: "images/ms/az-900.png" },
   { provider: "Microsoft", code: "MS-900", title: "Microsoft 365 Fundamentals", earned: "2025-11-13", image: "images/ms/ms-900.png" },
-  { provider: "AWS", code: "CLF", title: "AWS Certified Cloud Practitioner", earned: "2026-02-15", expires: "2029-02-15", image: "images/aws/cloud-practitioner.png", badge: true, verify: "https://www.credly.com/badges/6f910d89-421a-4e71-89c5-a09a0761508f/public_url" }
+  { provider: "AWS", code: "CLF", title: "AWS Certified Cloud Practitioner", earned: "2026-02-15", expires: "2029-02-15", image: "images/aws/cloud-practitioner.png", badge: true, examNotice: "images/aws/exam-results-redacted.png", verify: "https://www.credly.com/badges/6f910d89-421a-4e71-89c5-a09a0761508f/public_url" }
 ];
 
 const providers = [
@@ -35,6 +35,13 @@ for (const provider of providers) {
   document.querySelector(`#count-${provider.name.toLowerCase()}`).textContent = credentials.filter(item => item.provider === provider.name).length;
 }
 
+function openPreview(item, image, description) {
+  previewTitle.textContent = item.title;
+  previewImage.src = image;
+  previewImage.alt = `${item.title} ${description}`;
+  dialog.showModal();
+}
+
 function createCard(item) {
   const article = document.createElement("article");
   article.className = "card";
@@ -52,12 +59,7 @@ function createCard(item) {
     label.className = "preview-label";
     label.textContent = item.badge ? "View badge ↗" : "View certificate ↗";
     visual.append(img, label);
-    visual.addEventListener("click", () => {
-      previewTitle.textContent = item.title;
-      previewImage.src = item.image;
-      previewImage.alt = `${item.title} ${item.badge ? "badge" : "certificate"}`;
-      dialog.showModal();
-    });
+    visual.addEventListener("click", () => openPreview(item, item.image, item.badge ? "badge" : "certificate"));
   } else {
     visual.innerHTML = '<span class="placeholder" aria-hidden="true">✳</span>';
     visual.setAttribute("aria-label", "Certificate image not available");
@@ -71,6 +73,15 @@ function createCard(item) {
     <p class="dates">Earned ${formatDate(item.earned)}${expiration ? `<br>${expiration}` : ""}</p>
     <div class="card-bottom"><span class="no-link">${item.image ? (item.badge ? "Digital badge" : "Certificate") : "Image coming soon"}</span></div>`;
   const bottom = body.querySelector(".card-bottom");
+  if (item.examNotice) {
+    const noticeButton = document.createElement("button");
+    noticeButton.type = "button";
+    noticeButton.className = "notice-button";
+    noticeButton.textContent = "View exam result ↗";
+    noticeButton.setAttribute("aria-label", `View ${item.title} redacted exam result`);
+    noticeButton.addEventListener("click", () => openPreview(item, item.examNotice, "redacted exam result notice"));
+    body.insertBefore(noticeButton, bottom);
+  }
   if (item.verify) {
     const link = document.createElement("a");
     link.className = "verify";
