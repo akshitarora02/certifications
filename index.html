@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Akshit Arora's GitHub, Microsoft, and AWS certifications.">
+  <meta name="theme-color" content="#111217">
+  <title>Akshit Arora | Certification Collection</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Akshit Arora, home"><span class="mark">a<span>.</span></span> AKSHIT ARORA</a>
+      <a class="top-link" href="https://github.com/akshitarora02" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="status-dot"></span> A LITTLE PROOF OF A LOT OF LEARNING</div>
+          <h1 id="hero-title">A collection of<br><span>things I know.</span><span class="hero-star" aria-hidden="true">✳</span></h1>
+          <p>Curiosity, late nights, and a few exams later. Here’s the growing collection of credentials I’ve earned along the way.</p>
+          <a class="hero-button" href="#collection">Explore the collection <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="art-card art-back"><span>KEEP</span><strong>LEARNING</strong><span>✦ ✦ ✦</span></div>
+          <div class="art-card art-front"><div class="art-top">THE COLLECTION <span>✳</span></div><div class="art-symbol">✦</div><div class="art-bottom"><span>KNOWLEDGE<br>IN PROGRESS</span><strong>01 — ∞</strong></div></div>
+          <div class="art-sticker">CERTIFIED<br><strong>CURIOUS</strong> ↗</div>
+        </div>
+      </section>
+
+      <section class="collection" id="collection" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <div><p class="overline">THE GOOD STUFF / 001</p><h2 id="collection-title">The collection<span class="accent">.</span></h2><p class="section-intro">A little bit of cloud, a lot of curiosity.</p></div>
+          <div class="total"><strong id="total-count">12</strong><span>credentials<br>and counting ✦</span></div>
+        </div>
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter certifications by provider">
+            <button type="button" class="filter active" data-filter="all" aria-pressed="true">All <span id="count-all"></span></button>
+            <button type="button" class="filter" data-filter="GitHub" aria-pressed="false">GitHub <span id="count-github"></span></button>
+            <button type="button" class="filter" data-filter="Microsoft" aria-pressed="false">Microsoft <span id="count-microsoft"></span></button>
+            <button type="button" class="filter" data-filter="AWS" aria-pressed="false">AWS <span id="count-aws"></span></button>
+          </div>
+          <label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Search certifications</span><input id="search" type="search" placeholder="Find a credential..." autocomplete="off"></label>
+        </div>
+        <p id="results" class="results" aria-live="polite"></p>
+        <div id="groups"></div>
+        <p id="empty" class="empty" hidden>No credentials found. Try a different search.</p>
+      </section>
+    </main>
+    <footer><span>MADE WITH CURIOSITY <span class="accent">✳</span></span><span>Always learning. Never done.</span><a href="#top">BACK TO TOP ↑</a></footer>
+  </div>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="dialog-heading"><div><p class="overline">A CLOSER LOOK</p><h2 id="preview-title"></h2></div><button id="close-preview" class="close" type="button" aria-label="Close preview">×</button></div>
+    <img id="preview-image" alt="">
+  </dialog>
+</body>
+</html>
