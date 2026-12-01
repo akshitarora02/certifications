@@ -9,7 +9,6 @@ const credentials = [
   { provider: "Microsoft", code: "AI-103", title: "Azure AI Apps and Agents Developer Associate", earned: "2026-11-07", expires: "2027-11-07", image: "images/ms/ai-103.png", verify: microsoftShare("4CD11605D2113619") },
   { provider: "Microsoft", code: "PL-300", title: "Power BI Data Analyst Associate", earned: "2026-05-09", expires: "2028-05-09", image: "images/ms/pl-300.png", verify: microsoftShare("FAD9F9DD547F4490") },
   { provider: "Microsoft", code: "AI-900", title: "Azure AI Fundamentals", earned: "2026-01-02", expires: null, image: "images/ms/ai-900.png", verify: microsoftShare("A53F8ABE97BD01F3") },
-  { provider: "Microsoft", code: "DP-900", title: "Azure Data Fundamentals", earned: "2025-11-29", image: null, verify: "https://learn.microsoft.com/api/credentials/share/en-us/AroraAkshit-5841/7499CBE3F57A8744?sharingId=12CCFC729F83D8D8" },
   { provider: "Microsoft", code: "AZ-900", title: "Azure Fundamentals", earned: "2025-11-29", image: "images/ms/az-900.png" },
   { provider: "Microsoft", code: "MS-900", title: "Microsoft 365 Fundamentals", earned: "2025-11-13", image: "images/ms/ms-900.png" },
   { provider: "AWS", code: "CLF", title: "AWS Certified Cloud Practitioner", earned: "2026-02-15", expires: "2029-02-15", image: "images/aws/cloud-practitioner.png", badge: true, examNotice: "images/aws/exam-results-redacted.png", verify: "https://www.credly.com/badges/6f910d89-421a-4e71-89c5-a09a0761508f/public_url" }
