@@ -25,14 +25,10 @@ const search = document.querySelector("#search");
 const dialog = document.querySelector("#preview");
 const previewImage = document.querySelector("#preview-image");
 const previewTitle = document.querySelector("#preview-title");
-let filter = "all";
 
 const formatDate = date => new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
 document.querySelector("#total-count").textContent = credentials.length;
 document.querySelector("#count-all").textContent = credentials.length;
-for (const provider of providers) {
-  document.querySelector(`#count-${provider.name.toLowerCase()}`).textContent = credentials.filter(item => item.provider === provider.name).length;
-}
 
 function openPreview(item, image, description) {
   previewTitle.textContent = item.title;
@@ -97,7 +93,7 @@ function createCard(item) {
 
 function render() {
   const query = search.value.trim().toLowerCase();
-  const visible = credentials.filter(item => (filter === "all" || item.provider === filter) && `${item.title} ${item.provider} ${item.code}`.toLowerCase().includes(query));
+  const visible = credentials.filter(item => `${item.title} ${item.provider} ${item.code}`.toLowerCase().includes(query));
   results.textContent = `Showing ${visible.length} of ${credentials.length} credentials`;
   document.querySelector("#empty").hidden = visible.length !== 0;
   groups.replaceChildren();
@@ -116,15 +112,6 @@ function render() {
   }
 }
 
-document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
-  filter = button.dataset.filter;
-  document.querySelectorAll(".filter").forEach(option => {
-    const active = option === button;
-    option.classList.toggle("active", active);
-    option.setAttribute("aria-pressed", String(active));
-  });
-  render();
-}));
 search.addEventListener("input", render);
 document.querySelector("#close-preview").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
